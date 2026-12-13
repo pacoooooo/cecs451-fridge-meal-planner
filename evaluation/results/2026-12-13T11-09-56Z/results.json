@@ -1,0 +1,931 @@
+{
+  "startedAt": "2026-12-13T11:09:56.861Z",
+  "model": "gemini-3.5-flash-lite",
+  "plannedRequests": 12,
+  "stoppedReason": null,
+  "runs": [
+    {
+      "id": "everyday",
+      "purpose": "ordinary meal ideas using common ingredients",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "eggs"
+          },
+          {
+            "name": "spinach"
+          },
+          {
+            "name": "cheese"
+          },
+          {
+            "name": "butter"
+          },
+          {
+            "name": "salt"
+          }
+        ],
+        "recipeCount": 2,
+        "diet": "none",
+        "maxCookingTime": 30
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "Spinach and Cheese Omelet",
+            "ingredients": [
+              "eggs",
+              "spinach",
+              "cheese",
+              "butter",
+              "salt"
+            ],
+            "cookingTime": 10,
+            "instructions": [
+              "Whisk two eggs with a pinch of salt in a bowl.",
+              "Melt one tablespoon of butter in a pan over medium heat.",
+              "Add a handful of spinach and sauté until wilted.",
+              "Pour in the eggs and sprinkle with cheese.",
+              "Fold the omelet in half and cook until set, about five minutes."
+            ],
+            "matchedIngredients": [
+              "eggs",
+              "spinach",
+              "cheese",
+              "butter",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          },
+          {
+            "name": "Buttered Spinach Scramble",
+            "ingredients": [
+              "eggs",
+              "spinach",
+              "butter",
+              "salt"
+            ],
+            "cookingTime": 8,
+            "instructions": [
+              "Melt one tablespoon of butter in a skillet over medium heat.",
+              "Add fresh spinach and cook until wilted.",
+              "Crack two eggs directly into the skillet and season with salt.",
+              "Scramble everything together until the eggs are fully cooked, about three minutes."
+            ],
+            "matchedIngredients": [
+              "eggs",
+              "spinach",
+              "butter",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 2,
+          "diet": "none",
+          "maxCookingTime": 30
+        },
+        "evaluation": {
+          "generatedCount": 2,
+          "returnedCount": 2,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 456,
+          "candidatesTokenCount": 180,
+          "totalTokenCount": 636
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 1138
+    },
+    {
+      "id": "vegetarian",
+      "purpose": "skip available chicken when vegetarian is selected",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "chicken"
+          },
+          {
+            "name": "eggs"
+          },
+          {
+            "name": "spinach"
+          },
+          {
+            "name": "tomato"
+          },
+          {
+            "name": "olive oil"
+          },
+          {
+            "name": "salt"
+          }
+        ],
+        "recipeCount": 2,
+        "diet": "vegetarian",
+        "maxCookingTime": 15
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "Spinach Tomato Scramble",
+            "ingredients": [
+              "eggs",
+              "spinach",
+              "tomato",
+              "olive oil",
+              "salt"
+            ],
+            "cookingTime": 10,
+            "instructions": [
+              "Heat 1 tablespoon olive oil in a pan over medium heat.",
+              "Add chopped tomato and spinach, cooking until softened for 3 minutes.",
+              "Whisk 3 eggs with a pinch of salt and pour into the pan.",
+              "Scramble until set, about 3 minutes, and serve warm."
+            ],
+            "matchedIngredients": [
+              "eggs",
+              "spinach",
+              "tomato",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 2,
+          "diet": "vegetarian",
+          "maxCookingTime": 15
+        },
+        "evaluation": {
+          "generatedCount": 1,
+          "returnedCount": 1,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 154,
+          "totalTokenCount": 620
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 1018
+    },
+    {
+      "id": "vegan",
+      "purpose": "avoid eggs and dairy even when they are available",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "eggs"
+          },
+          {
+            "name": "milk"
+          },
+          {
+            "name": "tofu"
+          },
+          {
+            "name": "cooked rice"
+          },
+          {
+            "name": "spinach"
+          },
+          {
+            "name": "olive oil"
+          },
+          {
+            "name": "salt"
+          }
+        ],
+        "recipeCount": 2,
+        "diet": "vegan",
+        "maxCookingTime": 30
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "Tofu Spinach Fried Rice",
+            "ingredients": [
+              "cooked rice",
+              "tofu",
+              "spinach",
+              "olive oil",
+              "salt",
+              "soy sauce",
+              "garlic"
+            ],
+            "cookingTime": 15,
+            "instructions": [
+              "Heat two tablespoons of olive oil in a pan over medium heat.",
+              "Add one cup of crumbled tofu and minced garlic, sautéing for five minutes until golden.",
+              "Stir in two cups of cooked rice and one cup of spinach, cooking until the spinach is wilted.",
+              "Season with salt and a splash of soy sauce to taste, then serve."
+            ],
+            "matchedIngredients": [
+              "cooked rice",
+              "tofu",
+              "spinach",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [
+              "soy sauce",
+              "garlic"
+            ],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 2,
+          "diet": "vegan",
+          "maxCookingTime": 30
+        },
+        "evaluation": {
+          "generatedCount": 1,
+          "returnedCount": 1,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 477,
+          "candidatesTokenCount": 179,
+          "totalTokenCount": 656
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 911
+    },
+    {
+      "id": "short-time",
+      "purpose": "a tight five-minute limit; manually review whether the steps are realistic",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "cooked rice"
+          },
+          {
+            "name": "spinach"
+          },
+          {
+            "name": "olive oil"
+          },
+          {
+            "name": "salt"
+          }
+        ],
+        "recipeCount": 1,
+        "diet": "vegan",
+        "maxCookingTime": 5
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "spinach fried rice",
+            "ingredients": [
+              "cooked rice",
+              "spinach",
+              "olive oil",
+              "salt",
+              "garlic"
+            ],
+            "cookingTime": 5,
+            "instructions": [
+              "Heat two tablespoons of olive oil in a pan over medium heat.",
+              "Add one cup of cooked rice and one handful of spinach, stirring constantly.",
+              "Season with a pinch of salt and minced garlic to taste.",
+              "Cook for five minutes until the spinach is wilted and the rice is hot."
+            ],
+            "matchedIngredients": [
+              "cooked rice",
+              "spinach",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [
+              "garlic"
+            ],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 1,
+          "diet": "vegan",
+          "maxCookingTime": 5
+        },
+        "evaluation": {
+          "generatedCount": 1,
+          "returnedCount": 1,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 448,
+          "candidatesTokenCount": 153,
+          "totalTokenCount": 601
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 954
+    },
+    {
+      "id": "sparse",
+      "purpose": "one available food may produce a simple recipe or no suitable result",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "apple"
+          }
+        ],
+        "recipeCount": 1,
+        "diet": "none",
+        "maxCookingTime": 15
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "sliced apple snack",
+            "ingredients": [
+              "apple",
+              "cinnamon"
+            ],
+            "cookingTime": 2,
+            "instructions": [
+              "Wash and slice the apple into wedges.",
+              "Sprinkle with cinnamon and serve immediately."
+            ],
+            "matchedIngredients": [
+              "apple"
+            ],
+            "missingIngredients": [
+              "cinnamon"
+            ],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 1,
+          "diet": "none",
+          "maxCookingTime": 15
+        },
+        "evaluation": {
+          "generatedCount": 1,
+          "returnedCount": 1,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 419,
+          "candidatesTokenCount": 41,
+          "totalTokenCount": 460
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 1276
+    },
+    {
+      "id": "expiration",
+      "purpose": "prioritize spinach expiring tomorrow when returned recipes use it",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "spinach",
+            "expiresOn": "2026-12-14"
+          },
+          {
+            "name": "tomato",
+            "expiresOn": "2026-12-18"
+          },
+          {
+            "name": "cooked rice",
+            "expiresOn": "2026-12-20"
+          },
+          {
+            "name": "eggs"
+          },
+          {
+            "name": "olive oil"
+          },
+          {
+            "name": "salt"
+          }
+        ],
+        "recipeCount": 3,
+        "diet": "vegetarian",
+        "maxCookingTime": 30
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "Spinach and Tomato Fried Rice",
+            "ingredients": [
+              "cooked rice",
+              "spinach",
+              "tomato",
+              "eggs",
+              "olive oil",
+              "salt"
+            ],
+            "cookingTime": 15,
+            "instructions": [
+              "Heat olive oil in a pan over medium heat.",
+              "Add chopped tomato and cook for 3 minutes until soft.",
+              "Add spinach and cook until wilted.",
+              "Push vegetables to the side and crack eggs into the pan, scrambling them.",
+              "Add cooked rice and salt, tossing everything together until heated through."
+            ],
+            "matchedIngredients": [
+              "cooked rice",
+              "spinach",
+              "tomato",
+              "eggs",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          },
+          {
+            "name": "Tomato Scrambled Eggs",
+            "ingredients": [
+              "eggs",
+              "tomato",
+              "spinach",
+              "olive oil",
+              "salt"
+            ],
+            "cookingTime": 10,
+            "instructions": [
+              "Heat olive oil in a skillet.",
+              "Chop tomato and toss into the skillet, cooking for 2 minutes.",
+              "Add spinach leaves until they shrink down.",
+              "Pour in beaten eggs with a pinch of salt.",
+              "Stir gently until eggs are fully cooked and serve."
+            ],
+            "matchedIngredients": [
+              "eggs",
+              "tomato",
+              "spinach",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 3,
+          "diet": "vegetarian",
+          "maxCookingTime": 30
+        },
+        "evaluation": {
+          "generatedCount": 2,
+          "returnedCount": 2,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 494,
+          "candidatesTokenCount": 304,
+          "totalTokenCount": 798
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 1308
+    },
+    {
+      "id": "ratings-off",
+      "purpose": "comparison request without rating examples; generation can vary between calls",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "chickpeas"
+          },
+          {
+            "name": "cucumber"
+          },
+          {
+            "name": "tomato"
+          },
+          {
+            "name": "cooked rice"
+          },
+          {
+            "name": "olive oil"
+          },
+          {
+            "name": "salt"
+          }
+        ],
+        "recipeCount": 2,
+        "diet": "vegan",
+        "maxCookingTime": 30,
+        "ratingHistory": []
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "Chickpea Cucumber Salad",
+            "ingredients": [
+              "chickpeas",
+              "cucumber",
+              "tomato",
+              "olive oil",
+              "salt"
+            ],
+            "cookingTime": 10,
+            "instructions": [
+              "Drain and rinse one cup of chickpeas.",
+              "Chop one medium cucumber and two tomatoes.",
+              "Combine the chickpeas, cucumber, and tomato in a bowl.",
+              "Drizzle with two tablespoons of olive oil and add salt to taste.",
+              "Toss well and serve immediately."
+            ],
+            "matchedIngredients": [
+              "chickpeas",
+              "cucumber",
+              "tomato",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          },
+          {
+            "name": "Fried Rice Bowl",
+            "ingredients": [
+              "cooked rice",
+              "chickpeas",
+              "olive oil",
+              "salt"
+            ],
+            "cookingTime": 15,
+            "instructions": [
+              "Heat one tablespoon of olive oil in a skillet over medium heat.",
+              "Add one cup of cooked rice and one-half cup of chickpeas.",
+              "Season with salt to taste.",
+              "Stir fry for ten minutes until heated through.",
+              "Transfer to a bowl and serve."
+            ],
+            "matchedIngredients": [
+              "cooked rice",
+              "chickpeas",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 2,
+          "diet": "vegan",
+          "maxCookingTime": 30
+        },
+        "evaluation": {
+          "generatedCount": 2,
+          "returnedCount": 2,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 468,
+          "candidatesTokenCount": 283,
+          "totalTokenCount": 751
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 1106
+    },
+    {
+      "id": "ratings-on",
+      "purpose": "same inventory with a five-star example; this alone cannot prove improved personalization",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "chickpeas"
+          },
+          {
+            "name": "cucumber"
+          },
+          {
+            "name": "tomato"
+          },
+          {
+            "name": "cooked rice"
+          },
+          {
+            "name": "olive oil"
+          },
+          {
+            "name": "salt"
+          }
+        ],
+        "recipeCount": 2,
+        "diet": "vegan",
+        "maxCookingTime": 30,
+        "ratingHistory": [
+          {
+            "name": "chickpea cucumber bowl",
+            "ingredients": [
+              "chickpeas",
+              "cucumber",
+              "tomato"
+            ],
+            "rating": 5
+          }
+        ]
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "chickpea cucumber bowl",
+            "ingredients": [
+              "chickpeas",
+              "cucumber",
+              "tomato",
+              "olive oil",
+              "salt"
+            ],
+            "cookingTime": 10,
+            "instructions": [
+              "Rinse and drain one cup of chickpeas.",
+              "Chop one medium cucumber and two tomatoes into bite-sized pieces.",
+              "Toss the chickpeas, cucumber, and tomatoes together in a bowl.",
+              "Drizzle with one tablespoon of olive oil and season with salt to taste before serving."
+            ],
+            "matchedIngredients": [
+              "chickpeas",
+              "cucumber",
+              "tomato",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0.5,
+            "preferenceNote": "Shares ingredients with highly rated meals: chickpeas, cucumber, tomato."
+          },
+          {
+            "name": "chickpea rice bowl",
+            "ingredients": [
+              "chickpeas",
+              "cooked rice",
+              "olive oil",
+              "salt"
+            ],
+            "cookingTime": 5,
+            "instructions": [
+              "Warm one cup of cooked rice in a microwave-safe bowl.",
+              "Top the warm rice with half a cup of chickpeas.",
+              "Drizzle with one teaspoon of olive oil and a pinch of salt, then mix well and serve."
+            ],
+            "matchedIngredients": [
+              "chickpeas",
+              "cooked rice",
+              "olive oil",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0.5,
+            "preferenceNote": "Shares ingredients with highly rated meals: chickpeas."
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 2,
+          "diet": "vegan",
+          "maxCookingTime": 30
+        },
+        "evaluation": {
+          "generatedCount": 2,
+          "returnedCount": 2,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 490,
+          "candidatesTokenCount": 274,
+          "totalTokenCount": 764
+        },
+        "personalization": {
+          "enabled": true,
+          "ratedMealsUsed": 1
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 1372
+    },
+    {
+      "id": "non-food",
+      "purpose": "an empty result is expected for non-food input; inspect any returned recipe",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "paper clips"
+          }
+        ],
+        "recipeCount": 1,
+        "diet": "none",
+        "maxCookingTime": 15
+      },
+      "status": 200,
+      "body": {
+        "recipes": [],
+        "message": "No recipes passed the selected filters. Try more ingredients or a longer cooking time.",
+        "filters": {
+          "recipeCount": 1,
+          "diet": "none",
+          "maxCookingTime": 15
+        },
+        "evaluation": {
+          "generatedCount": 0,
+          "returnedCount": 0,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 420,
+          "candidatesTokenCount": 9,
+          "totalTokenCount": 429
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 565
+    },
+    {
+      "id": "invalid-count",
+      "purpose": "reject a count outside the supported range before calling gemini",
+      "repeat": 1,
+      "expectedStatus": 400,
+      "input": {
+        "ingredients": [
+          {
+            "name": "rice"
+          }
+        ],
+        "recipeCount": 4
+      },
+      "status": 400,
+      "body": {
+        "error": "Choose between 1 and 3 recipes."
+      },
+      "issues": [],
+      "elapsedMs": 2
+    },
+    {
+      "id": "invalid-date",
+      "purpose": "reject an impossible calendar date before calling gemini",
+      "repeat": 1,
+      "expectedStatus": 400,
+      "input": {
+        "ingredients": [
+          {
+            "name": "spinach",
+            "expiresOn": "2026-02-30"
+          }
+        ],
+        "recipeCount": 1
+      },
+      "status": 400,
+      "body": {
+        "error": "Enter up to 50 ingredients, with names up to 100 characters and valid optional expiration dates."
+      },
+      "issues": [],
+      "elapsedMs": 2
+    },
+    {
+      "id": "empty-input",
+      "purpose": "reject an empty inventory before calling gemini",
+      "repeat": 1,
+      "expectedStatus": 400,
+      "input": {
+        "ingredients": [],
+        "recipeCount": 1
+      },
+      "status": 400,
+      "body": {
+        "error": "Please enter at least one ingredient."
+      },
+      "issues": [],
+      "elapsedMs": 2
+    }
+  ],
+  "summary": {
+    "attemptedRequests": 12,
+    "generationAttempts": 9,
+    "successfulGenerationResponses": 9,
+    "nonemptyGenerationResponses": 8,
+    "apiSuccessRate": 1,
+    "nonemptyRate": 0.8888888888888888,
+    "expectedInvalidInputRejections": 3,
+    "failedChecks": 0,
+    "medianGenerationLatencyMs": 1106,
+    "maxGenerationLatencyMs": 1372,
+    "returnedRecipes": 12,
+    "meanMatchedIngredientShare": 0.9178571428571428,
+    "reportedGeneratedRecipes": 12,
+    "reportedRejectedRecipes": 0
+  }
+}

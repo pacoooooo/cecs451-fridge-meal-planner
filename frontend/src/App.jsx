@@ -1,83 +1,9 @@
 import { useState } from "react";
 import "./App.css";
-import { createRatingHistory, buildShoppingList } from "./mealHelpers";
-
-function isTextList(value)
-{
-  return Array.isArray(value) && value.every((item) =>
-    typeof item === "string" && item.trim().length > 0
-  );
-}
-
-function isValidRecipe(recipe)
-{
-  return recipe &&
-    typeof recipe.name === "string" &&
-    recipe.name.trim().length > 0 &&
-    Number.isInteger(recipe.cookingTime) &&
-    recipe.cookingTime > 0 &&
-    isTextList(recipe.ingredients) &&
-    recipe.ingredients.length > 0 &&
-    isTextList(recipe.instructions) &&
-    recipe.instructions.length > 0 &&
-    isTextList(recipe.matchedIngredients) &&
-    isTextList(recipe.missingIngredients);
-}
-
-const RATINGS_KEY = "fridge-meal-planner-ratings-v1";
-
-function recipeId(recipe)
-{
-  // Include instructions so different versions of a dish keep separate ratings.
-  return JSON.stringify([
-    recipe.name.trim().toLowerCase(),
-    recipe.ingredients.map((item) => item.trim().toLowerCase()).sort(),
-    recipe.instructions,
-    recipe.cookingTime
-  ]);
-}
-
-function loadSavedMeals()
-{
-  try
-  {
-    const stored = window.localStorage.getItem(RATINGS_KEY);
-    if (stored === null) return { meals: [], message: "" };
-    const entries = JSON.parse(stored);
-    if (!Array.isArray(entries)) throw new Error("Invalid saved meals");
-
-    const meals = entries.filter((entry) =>
-      entry && isValidRecipe(entry.recipe) &&
-      Number.isInteger(entry.rating) && entry.rating >= 1 && entry.rating <= 5
-    );
-    // Ignore duplicates and recompute identities rather than trusting stored ids.
-    const unique = new Map(meals.map((entry) =>
-      [recipeId(entry.recipe), { recipe: entry.recipe, rating: entry.rating }]
-    ));
-    return {
-      meals: [...unique.values()],
-      message: meals.length !== entries.length
-        ? "Some saved meals could not be read and were skipped." : ""
-    };
-  }
-  catch
-  {
-    return { meals: [], message: "Saved meals could not be loaded from this browser." };
-  }
-}
-
-function saveMeals(meals)
-{
-  try
-  {
-    window.localStorage.setItem(RATINGS_KEY, JSON.stringify(meals));
-    return "Changes saved in this browser.";
-  }
-  catch
-  {
-    return "Browser storage is unavailable or full. Changes are available for this session only.";
-  }
-}
+import {
+  createRatingHistory, buildShoppingList, isValidRecipeResponse,
+  recipeId, loadSavedMeals, saveMeals, retainPurchasedItems
+} from "./mealHelpers";
 
 function RecipeCard({ recipe, rating, onRate, onRemove, showMatches = true, onToggleShopping, selectedForShopping = false })
 {
@@ -142,11 +68,14 @@ function App()
   function toggleShopping(recipe)
   {
     const id = recipeId(recipe);
-    setShoppingRecipes((current) => current.some((item) => recipeId(item) === id)
-      ? current.filter((item) => recipeId(item) !== id) : [...current, recipe]);
+    const next = shoppingRecipes.some((item) => recipeId(item) === id)
+      ? shoppingRecipes.filter((item) => recipeId(item) !== id) : [...shoppingRecipes, recipe];
+    setShoppingRecipes(next);
+    setPurchased((current) => retainPurchasedItems(current, buildShoppingList(next)));
   }
   const [ingredients, setIngredients] = useState([{ name: "", expiresOn: "" }]);
   const [recipes, setRecipes] = useState([]);
+  const [recipeCount, setRecipeCount] = useState(2);
   const [maxCookingTime, setMaxCookingTime] = useState("");
   const [diet, setDiet] = useState("none");
   const [appliedFilters, setAppliedFilters] = useState(null);
@@ -186,6 +115,37 @@ function App()
 
     setRecipes([]);
     setAppliedFilters(null);
+    setPersonalization(null);
+    setShoppingRecipes([]);
+    setPurchased({});
+
+    // keep the submitted settings with their results
+    const requested = {
+      recipeCount: Number(recipeCount),
+      diet,
+      maxCookingTime: maxCookingTime === "" ? null : Number(maxCookingTime)
+    };
+    const requestedIngredients = ingredients
+      .filter((ingredient) => ingredient.name.trim())
+      .map((ingredient) => ({
+        name: ingredient.name.trim(),
+        expiresOn: ingredient.expiresOn || null
+      }));
+
+    if (!Number.isInteger(requested.recipeCount) ||
+        requested.recipeCount < 1 || requested.recipeCount > 3)
+    {
+      setStatus("Choose between 1 and 3 recipes.");
+      return;
+    }
+
+    if (requestedIngredients.length === 0 || requestedIngredients.length > 50 ||
+        requestedIngredients.reduce((total, ingredient) => total + ingredient.name.length, 0) > 2000)
+    {
+      setStatus("Enter 1 to 50 ingredients, using no more than 2000 characters in total.");
+      return;
+    }
+
     setStatus("Generating recipe ideas...");
     setIsLoading(true);
 
@@ -201,15 +161,9 @@ function App()
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          ingredients: ingredients
-            .filter((ingredient) => ingredient.name.trim())
-            .map((ingredient) => ({
-              name: ingredient.name.trim(),
-              expiresOn: ingredient.expiresOn || null
-            })),
-          diet,
-          ratingHistory: useRatings ? createRatingHistory(saved.meals) : [],
-          maxCookingTime: maxCookingTime === "" ? null : Number(maxCookingTime)
+          ingredients: requestedIngredients,
+          ...requested,
+          ratingHistory: useRatings ? createRatingHistory(saved.meals) : []
         }),
         signal: controller.signal
       });
@@ -225,18 +179,15 @@ function App()
         throw new Error(message);
       }
 
-      // check the recipe fields before displaying a response
-      if (!data || !Array.isArray(data.recipes) ||
-          !data.recipes.every(isValidRecipe))
+      // check the returned recipes and the settings accepted by the backend
+      if (!isValidRecipeResponse(data, requested))
       {
         throw new Error("The recipe service returned an unexpected response.");
       }
 
       setRecipes(data.recipes);
       setPersonalization(data.personalization || null);
-      setShoppingRecipes([]);
-      setPurchased({});
-      setAppliedFilters({ diet, maxCookingTime });
+      setAppliedFilters({ ...data.filters });
       setStatus(data.recipes.length === 0
         ? (data.message || "No suitable recipes found. Try more ingredients or a longer cooking time.")
         : "");
@@ -306,10 +257,21 @@ function App()
             </div>
           ))}
         </div>
-        <button type="button" className="add-ingredient" disabled={isLoading}
-          onClick={() => setIngredients((current) => [...current, { name: "", expiresOn: "" }])}>Add ingredient</button>
+        <button type="button" className="add-ingredient" disabled={isLoading || ingredients.length >= 50}
+          onClick={() => setIngredients((current) => current.length >= 50
+            ? current : [...current, { name: "", expiresOn: "" }])}>Add ingredient</button>
+        {ingredients.length >= 50 && <p className="filter-note">You can enter up to 50 ingredients.</p>}
 
         <div className="filter-row">
+          <div>
+            <label htmlFor="recipeCount">Number of recipes</label>
+            <select id="recipeCount" value={recipeCount} disabled={isLoading}
+              onChange={(event) => setRecipeCount(Number(event.target.value))}>
+              <option value={1}>1 recipe</option>
+              <option value={2}>2 recipes</option>
+              <option value={3}>3 recipes</option>
+            </select>
+          </div>
           <div>
             <label htmlFor="maxCookingTime">Maximum total time</label>
             <select
@@ -371,8 +333,8 @@ function App()
 
       {recipes.length > 0 && appliedFilters && (
         <p className="results-summary">
-          Showing {recipes.length} recipe{recipes.length === 1 ? "" : "s"} · {appliedFilters.diet === "none" ? "No dietary restriction" : appliedFilters.diet}
-          {appliedFilters.maxCookingTime !== "" && ` · Up to ${appliedFilters.maxCookingTime} minutes`}
+          Showing {recipes.length} of up to {appliedFilters.recipeCount} requested recipe{appliedFilters.recipeCount === 1 ? "" : "s"} · {appliedFilters.diet === "none" ? "No dietary restriction" : appliedFilters.diet}
+          {appliedFilters.maxCookingTime !== null && ` · Up to ${appliedFilters.maxCookingTime} minutes`}
         </p>
       )}
 
@@ -410,9 +372,9 @@ function App()
                 {shoppingList.map((item) => (
                   <li key={item.name}>
                     <label className="checkbox-label">
-                      <input type="checkbox" checked={Boolean(purchased[item.name])}
+                      <input type="checkbox" checked={purchased[item.name] === true}
                         onChange={(event) => setPurchased((current) => ({ ...current, [item.name]: event.target.checked }))} />
-                      <span className={purchased[item.name] ? "purchased" : ""}>{item.name}</span>
+                      <span className={purchased[item.name] === true ? "purchased" : ""}>{item.name}</span>
                     </label>
                     <small>For: {item.recipes.join(", ")}</small>
                   </li>
