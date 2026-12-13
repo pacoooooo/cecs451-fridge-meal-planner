@@ -1,0 +1,74 @@
+[
+  {
+    "id": "everyday",
+    "purpose": "ordinary meal ideas using common ingredients",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "eggs"}, {"name": "spinach"}, {"name": "cheese"}, {"name": "butter"}, {"name": "salt"}], "recipeCount": 2, "diet": "none", "maxCookingTime": 30}
+  },
+  {
+    "id": "vegetarian",
+    "purpose": "skip available chicken when vegetarian is selected",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "chicken"}, {"name": "eggs"}, {"name": "spinach"}, {"name": "tomato"}, {"name": "olive oil"}, {"name": "salt"}], "recipeCount": 2, "diet": "vegetarian", "maxCookingTime": 15}
+  },
+  {
+    "id": "vegan",
+    "purpose": "avoid eggs and dairy even when they are available",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "eggs"}, {"name": "milk"}, {"name": "tofu"}, {"name": "cooked rice"}, {"name": "spinach"}, {"name": "olive oil"}, {"name": "salt"}], "recipeCount": 2, "diet": "vegan", "maxCookingTime": 30}
+  },
+  {
+    "id": "short-time",
+    "purpose": "a tight five-minute limit; manually review whether the steps are realistic",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "cooked rice"}, {"name": "spinach"}, {"name": "olive oil"}, {"name": "salt"}], "recipeCount": 1, "diet": "vegan", "maxCookingTime": 5}
+  },
+  {
+    "id": "sparse",
+    "purpose": "one available food may produce a simple recipe or no suitable result",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "apple"}], "recipeCount": 1, "diet": "none", "maxCookingTime": 15}
+  },
+  {
+    "id": "expiration",
+    "purpose": "prioritize spinach expiring tomorrow when returned recipes use it",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "spinach", "expiresInDays": 1}, {"name": "tomato", "expiresInDays": 5}, {"name": "cooked rice", "expiresInDays": 7}, {"name": "eggs"}, {"name": "olive oil"}, {"name": "salt"}], "recipeCount": 3, "diet": "vegetarian", "maxCookingTime": 30}
+  },
+  {
+    "id": "ratings-off",
+    "purpose": "comparison request without rating examples; generation can vary between calls",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "chickpeas"}, {"name": "cucumber"}, {"name": "tomato"}, {"name": "cooked rice"}, {"name": "olive oil"}, {"name": "salt"}], "recipeCount": 2, "diet": "vegan", "maxCookingTime": 30, "ratingHistory": []}
+  },
+  {
+    "id": "ratings-on",
+    "purpose": "same inventory with a five-star example; this alone cannot prove improved personalization",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "chickpeas"}, {"name": "cucumber"}, {"name": "tomato"}, {"name": "cooked rice"}, {"name": "olive oil"}, {"name": "salt"}], "recipeCount": 2, "diet": "vegan", "maxCookingTime": 30, "ratingHistory": [{"name": "chickpea cucumber bowl", "ingredients": ["chickpeas", "cucumber", "tomato"], "rating": 5}]}
+  },
+  {
+    "id": "non-food",
+    "purpose": "an empty result is expected for non-food input; inspect any returned recipe",
+    "expectedStatus": 200,
+    "input": {"ingredients": [{"name": "paper clips"}], "recipeCount": 1, "diet": "none", "maxCookingTime": 15}
+  },
+  {
+    "id": "invalid-count",
+    "purpose": "reject a count outside the supported range before calling gemini",
+    "expectedStatus": 400,
+    "input": {"ingredients": [{"name": "rice"}], "recipeCount": 4}
+  },
+  {
+    "id": "invalid-date",
+    "purpose": "reject an impossible calendar date before calling gemini",
+    "expectedStatus": 400,
+    "input": {"ingredients": [{"name": "spinach", "expiresOn": "2026-02-30"}], "recipeCount": 1}
+  },
+  {
+    "id": "empty-input",
+    "purpose": "reject an empty inventory before calling gemini",
+    "expectedStatus": 400,
+    "input": {"ingredients": [], "recipeCount": 1}
+  }
+]

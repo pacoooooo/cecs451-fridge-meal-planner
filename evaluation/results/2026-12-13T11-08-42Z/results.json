@@ -1,0 +1,131 @@
+{
+  "startedAt": "2026-12-13T11:08:42.630Z",
+  "model": "gemini-3.5-flash-lite",
+  "plannedRequests": 1,
+  "stoppedReason": null,
+  "runs": [
+    {
+      "id": "everyday",
+      "purpose": "ordinary meal ideas using common ingredients",
+      "repeat": 1,
+      "expectedStatus": 200,
+      "input": {
+        "ingredients": [
+          {
+            "name": "eggs"
+          },
+          {
+            "name": "spinach"
+          },
+          {
+            "name": "cheese"
+          },
+          {
+            "name": "butter"
+          },
+          {
+            "name": "salt"
+          }
+        ],
+        "recipeCount": 2,
+        "diet": "none",
+        "maxCookingTime": 30
+      },
+      "status": 200,
+      "body": {
+        "recipes": [
+          {
+            "name": "simple scrambled eggs",
+            "ingredients": [
+              "eggs",
+              "butter",
+              "salt"
+            ],
+            "cookingTime": 5,
+            "instructions": [
+              "melt one tablespoon of butter in a pan over medium heat.",
+              "crack two eggs into a bowl and whisk with a pinch of salt.",
+              "pour the eggs into the pan and stir gently until cooked to your liking."
+            ],
+            "matchedIngredients": [
+              "eggs",
+              "butter",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          },
+          {
+            "name": "spinach cheese omelet",
+            "ingredients": [
+              "eggs",
+              "spinach",
+              "cheese",
+              "butter",
+              "salt"
+            ],
+            "cookingTime": 10,
+            "instructions": [
+              "whisk two eggs with a pinch of salt in a bowl.",
+              "melt butter in a skillet over medium heat and add a handful of spinach until wilted.",
+              "pour the eggs over the spinach and let set for a few minutes.",
+              "sprinkle cheese on top, fold the omelet in half, and cook until the cheese melts."
+            ],
+            "matchedIngredients": [
+              "eggs",
+              "spinach",
+              "cheese",
+              "butter",
+              "salt"
+            ],
+            "missingIngredients": [],
+            "preferenceScore": 0,
+            "preferenceNote": ""
+          }
+        ],
+        "message": "",
+        "filters": {
+          "recipeCount": 2,
+          "diet": "none",
+          "maxCookingTime": 30
+        },
+        "evaluation": {
+          "generatedCount": 2,
+          "returnedCount": 2,
+          "rejectedByTime": 0,
+          "rejectedByDiet": 0,
+          "rejectedByInventory": 0
+        },
+        "usage": {
+          "promptTokenCount": 456,
+          "candidatesTokenCount": 269,
+          "totalTokenCount": 725
+        },
+        "personalization": {
+          "enabled": false,
+          "ratedMealsUsed": 0
+        },
+        "model": "gemini-3.5-flash-lite"
+      },
+      "issues": [],
+      "elapsedMs": 1486
+    }
+  ],
+  "summary": {
+    "attemptedRequests": 1,
+    "generationAttempts": 1,
+    "successfulGenerationResponses": 1,
+    "nonemptyGenerationResponses": 1,
+    "apiSuccessRate": 1,
+    "nonemptyRate": 1,
+    "expectedInvalidInputRejections": 0,
+    "failedChecks": 0,
+    "medianGenerationLatencyMs": 1486,
+    "maxGenerationLatencyMs": 1486,
+    "returnedRecipes": 2,
+    "meanMatchedIngredientShare": 1,
+    "reportedGeneratedRecipes": 2,
+    "reportedRejectedRecipes": 0
+  }
+}
