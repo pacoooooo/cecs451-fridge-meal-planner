@@ -43,4 +43,3 @@ up to 10 saved, non-neutral ratings is sent to google with the request.
 - [architecture and main files](documentation/architecture.md)
 - [ai inputs, prompts, and ranking](documentation/ai-workflow.md)
 - [evaluation method and results](documentation/evaluation.md)
-- [phase 3 checklist](documentation/phase3-checklist.md)
