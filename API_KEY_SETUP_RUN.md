@@ -9,9 +9,14 @@ on macos or linux, use `npm` instead of `npm.cmd`.
 open [google ai studio](https://aistudio.google.com/apikey), sign in, and
 create an api key for your project. each teammate should use their own key.
 
-inside the `backend` folder, copy `.env.example` to a file named `.env`.
-make sure the filename does not end with `.txt`. replace the placeholder
-with your own key:
+inside the `backend` folder, copy the included template to `.env`:
+
+```powershell
+copy-item .env.example .env
+```
+
+open `.env` in your editor and replace the placeholder with your own key.
+make sure the filename does not end with `.txt`:
 
 ```dotenv
 GEMINI_API_KEY=your_key_here
@@ -81,6 +86,7 @@ npm.cmd test
 check the frontend from the `frontend` folder:
 
 ```powershell
+npm.cmd test
 npm.cmd run build
 npm.cmd run lint
 ```

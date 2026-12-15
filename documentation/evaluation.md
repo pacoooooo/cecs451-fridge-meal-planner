@@ -3,6 +3,22 @@
 phase 3 needs evidence of how the system works. passing code tests is useful,
 but it does not show that generated recipes are good or that users save money.
 
+## completed run
+
+we completed the fixed set on december 13, 2026: nine generation requests and
+three invalid-input checks. the run produced 12 recipes across all eight
+food-input cases. the non-food case correctly returned none.
+
+read the [completed results and limitations](phase3-evaluation-results.md).
+the recorded evidence includes the [automatic summary](../evaluation/results/2026-12-13T11-09-56Z/summary.md),
+[exact inputs and outputs](../evaluation/results/2026-12-13T11-09-56Z/results.json),
+and [manual review sheet](../evaluation/results/2026-12-13T11-09-56Z/manual-review.csv).
+the manual sheet is still blank; the text inspection described in our results
+was ai-assisted and is not a completed human quality review.
+
+the commands below explain how to repeat the checks. model outputs and timing
+can change between runs.
+
 ## 1. run the offline checks
 
 from the backend folder:
@@ -109,5 +125,7 @@ these tests do not establish allergy safety, real grocery savings, or less food 
 ## current verification record
 
 see [verification notes](verification.md) for the checks run while preparing
-this update. live ai evaluation and user-comparison results must be collected
-before making performance or business-impact claims in the final video.
+the update and the later checks on the team's windows installation. the live
+evaluation is complete for the recorded small set; a real-user business
+comparison has not been collected. use the recorded measurements and their
+limits when discussing performance in the final video.

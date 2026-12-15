@@ -64,5 +64,5 @@ suitable meals. cooking times are ai estimates. saved ratings guide the
 prompt and break ranking ties; they do not override the other checks.
 
 see [ai workflow](ai-workflow.md) for the exact inputs and ranking rules,
-[evaluation](evaluation.md) for evidence, and the
-[phase 3 checklist](phase3-checklist.md) for submission work.
+[evaluation](evaluation.md) for the testing commands, and
+[completed evaluation results](phase3-evaluation-results.md) for recorded evidence.

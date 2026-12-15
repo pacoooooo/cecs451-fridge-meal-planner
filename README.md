@@ -37,9 +37,24 @@ saved meals stay in the same browser and device. the shopping plan lasts for
 the current page session. when the ratings option is enabled, a small part of
 up to 10 saved, non-neutral ratings is sent to google with the request.
 
+## recorded evaluation
+
+the december 13 run completed nine generation requests and three invalid-input
+checks. all eight food-input cases returned recipes; the non-food case
+correctly returned none. the run produced 12 recipes, with a median request
+time of 1.106 seconds and an average matched ingredient share of 91.8%.
+
+these are results from one small test set. automatic checks do not establish
+recipe quality, allergy safety, or grocery savings. human quality ratings
+were not collected. see the [completed evaluation summary](documentation/phase3-evaluation-results.md)
+for the measurements, examples, limitations, and links to the raw results.
+
 ## documentation
 
 - [setup and sample workflow](API_KEY_SETUP_RUN.md)
 - [architecture and main files](documentation/architecture.md)
 - [ai inputs, prompts, and ranking](documentation/ai-workflow.md)
-- [evaluation method and results](documentation/evaluation.md)
+- [evaluation method and commands](documentation/evaluation.md)
+- [completed evaluation results](documentation/phase3-evaluation-results.md)
+- [software verification](documentation/verification.md)
+- [business impact and scaling plan](documentation/business-impact.md)
