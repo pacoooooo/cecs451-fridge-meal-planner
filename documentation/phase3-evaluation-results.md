@@ -64,8 +64,13 @@ case, where an empty response was the expected result.
 
 ## review of the recipe text
 
-the following observations came from an ai-assisted inspection of the saved
-inputs and outputs. they are not cooking tests or volunteer ratings.
+the following observations first came from an ai-assisted inspection of the
+saved inputs and outputs. on december 14, 2026, francisco sesmas reviewed the
+criteria and all 12 judgments and confirmed that they were accurate. the
+[completed text review](recipe-review.md) and
+[review table pdf](../evaluation/results/2026-12-13T11-09-56Z/recipe-review.pdf)
+record that verification. this is a human-verified ai-assisted review, not
+a cooking test or an independent user study.
 
 all 12 matched/missing ingredient lists agreed with the supplied inventory
 when checking the listed names. the three vegetarian outputs and six vegan
@@ -107,10 +112,13 @@ before/after improvement from filtering.
 ## limits and next improvements
 
 this is one run of a small, team-created test set. it does not represent all
-users, ingredients, api conditions, or model outputs. the original manual
-review sheet is still blank, so no completed human clarity ratings are
-reported. recipes were not cooked or tasted, and no grocery savings,
-decision-time improvement, or food-waste reduction was measured.
+users, ingredients, api conditions, or model outputs. the original generated
+manual-review csv remains blank; the separate completed review records
+francisco sesmas's verification of the ai-assisted criteria and judgments.
+the clarity scores originated in the ai-assisted draft and were confirmed
+by one reviewer, so they are not independent user-study ratings. recipes were
+not cooked or tasted, and no grocery savings, decision-time improvement, or
+food-waste reduction was measured.
 
 next improvements should clarify ingredient forms and quantities, improve
 total-time estimates, repeat the evaluation, and collect real user feedback.

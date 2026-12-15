@@ -61,8 +61,11 @@ local mock http server. they did not measure gemini recipe quality.
 
 ## limits and remaining review
 
-the live evaluation is one small run. the original manual review sheet is
-still blank, no recipes were cooked or tasted for this evaluation, and a
-real-user business comparison has not been collected. an actual input-to-output
+the live evaluation is one small run. on december 14, 2026, francisco sesmas
+reviewed the criteria and confirmed all 12 ai-assisted recipe judgments.
+see the [completed text review](recipe-review.md) and its
+[review table pdf](../evaluation/results/2026-12-13T11-09-56Z/recipe-review.pdf).
+the original blank csv template is retained separately. no recipes were
+cooked or tasted, and a real-user business comparison has not been collected. an actual input-to-output
 video demo must be checked separately; passing software tests does not
 verify the presentation video.

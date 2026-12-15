@@ -45,9 +45,13 @@ correctly returned none. the run produced 12 recipes, with a median request
 time of 1.106 seconds and an average matched ingredient share of 91.8%.
 
 these are results from one small test set. automatic checks do not establish
-recipe quality, allergy safety, or grocery savings. human quality ratings
-were not collected. see the [completed evaluation summary](documentation/phase3-evaluation-results.md)
-for the measurements, examples, limitations, and links to the raw results.
+recipe quality, allergy safety, or grocery savings. on december 14,
+francisco sesmas reviewed and confirmed the ai-assisted judgments for all 12
+recipes. this was a text review, not a cooking test or an independent user study.
+
+see the [completed evaluation summary](documentation/phase3-evaluation-results.md)
+and [human-verified recipe review](documentation/recipe-review.md) for the
+measurements, examples, limitations, and source evidence.
 
 ## documentation
 
@@ -58,3 +62,4 @@ for the measurements, examples, limitations, and links to the raw results.
 - [completed evaluation results](documentation/phase3-evaluation-results.md)
 - [software verification](documentation/verification.md)
 - [business impact and scaling plan](documentation/business-impact.md)
+- [human-verified recipe text review](documentation/recipe-review.md)

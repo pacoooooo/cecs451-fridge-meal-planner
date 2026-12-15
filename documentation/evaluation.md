@@ -12,9 +12,13 @@ food-input cases. the non-food case correctly returned none.
 read the [completed results and limitations](phase3-evaluation-results.md).
 the recorded evidence includes the [automatic summary](../evaluation/results/2026-12-13T11-09-56Z/summary.md),
 [exact inputs and outputs](../evaluation/results/2026-12-13T11-09-56Z/results.json),
-and [manual review sheet](../evaluation/results/2026-12-13T11-09-56Z/manual-review.csv).
-the manual sheet is still blank; the text inspection described in our results
-was ai-assisted and is not a completed human quality review.
+and [original manual review template](../evaluation/results/2026-12-13T11-09-56Z/manual-review.csv).
+the original generated template remains blank. the completed review is saved
+separately in the [recipe text review](recipe-review.md) and
+[review table pdf](../evaluation/results/2026-12-13T11-09-56Z/recipe-review.pdf).
+francisco sesmas reviewed the criteria and confirmed all 12 ai-assisted
+judgments on december 14, 2026. this was one person's text review, not an
+independent user study or cooking test.
 
 the commands below explain how to repeat the checks. model outputs and timing
 can change between runs.
@@ -105,7 +109,7 @@ with small samples, show counts alongside percentages.
 
 ## 4. review quality and limitations
 
-read every returned recipe and fill in `manual-review.csv`. check dietary
+for a new run, read every returned recipe and fill in `manual-review.csv`. check dietary
 conflicts, matched/missing ingredient labels, clear steps, and whether the
 time estimate seems plausible. name the reviewer and explain their criteria
 in the presentation. a plausibility review is not measured cooking time.
